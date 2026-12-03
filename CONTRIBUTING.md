@@ -21,7 +21,7 @@ Open an issue with the bug report form. It asks for:
 The sections below this one are the developer guide: the files, the dependencies, the tests, CI and the release steps. Read them first. In short:
 
 - The Lua binding is `gameanalytics/src/gameanalytics.cpp`, the engine hooks are `gameanalytics/src/GADefold.cpp` and `GADefold.h`, the backends are under `gameanalytics/src/ga/` and the desktop HTTP client under `gameanalytics/src/http/`.
-- The version is `#define VERSION` in `gameanalytics/src/gameanalytics.cpp`, plus the top entry of `README.md`'s changelog.
+- The version is `#define VERSION` in `gameanalytics/src/gameanalytics.cpp`, plus the top entry of `CHANGELOG.md`.
 - The core SDKs are pinned in `dependencies.json` and installed by `download_dependencies.py`. The Android pin is repeated in `gameanalytics/manifests/android/build.gradle`.
 - The unit tests in `test/` run through `bob.jar`, and `.github/workflows/ci.yml` runs them on every pull request. A pull request has to pass CI.
 
@@ -156,5 +156,5 @@ Then run the executable in `dist/test`. You can also open the project in the edi
 
 1. Pin the GameAnalytics SDK versions to ship in `dependencies.json` (`python3 download_dependencies.py --check` lists newer releases, `--bump` pins and installs them) and commit the libraries.
 2. Set `#define VERSION` in `gameanalytics/src/gameanalytics.cpp`. It is sent with every event as the SDK version.
-3. Add the entry under `<!--(CHANGELOG_TOP)-->` in `README.md`.
+3. Add the entry under `<!--(CHANGELOG_TOP)-->` in `CHANGELOG.md`.
 4. Merge to `master` and tag the commit with the version, e.g. `5.0.0`. Games reference the tag's archive in their `game.project` dependencies.
