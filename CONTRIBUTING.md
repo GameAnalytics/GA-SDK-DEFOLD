@@ -4,9 +4,7 @@ This repository is the GameAnalytics SDK for the Defold game engine: a native ex
 
 ## Where development happens
 
-The SDK is developed in a private repository. Every release is published into this repository by a script, which replaces `gameanalytics/` and `README.md` and tags the release, so a change to either merged here directly is overwritten at the next release. The sample in `main/`, the tests in `test/`, CI and this file are maintained in this repository itself.
-
-A pull request here is still the way to propose a change. The SDK team reviews it, carries an accepted change into the development repository, and it ships in the next release. A rejected pull request gets the reason.
+Development happens in this repository. Open a pull request against `master`. The SDK team reviews it, CI runs the unit tests and the end-to-end check, and an accepted change ships in the next tagged release. A rejected pull request gets the reason.
 
 ## Reporting a bug
 
@@ -35,7 +33,7 @@ A pull request that breaks one of these is sent back, whatever else it does well
 - Add only functions and options that exist in the [GameAnalytics API](https://docs.gameanalytics.com/event-tracking-and-integrations/sdks-and-collection-api/open-source-sdks/cpp) and in the core SDK of every platform you wire them to. Keep the arguments' meaning and order.
 - Enums match the core SDKs member for member, with the same values, in every layer.
 - When you move one platform to a newer core SDK, check the other platforms for a newer release too. Look releases up, never work from memory.
-- The version is one string in every location listed above. It is bumped at publish, never in a pull request here.
+- Bump the version in every location listed above, and search for the old string.
 - Configuration functions take effect when called before initialize.
 - Callbacks complete exactly once. Bad input never crashes the game: missing or wrong-typed arguments fall back to the same defaults on every platform.
 - Tests come from the GameAnalytics API, not from the implementation. Never weaken or skip a test to get a green run.
